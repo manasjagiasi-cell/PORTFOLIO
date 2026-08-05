@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — AI-Generated Commercial & Industrial Content</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #15171B;
+    --panel: #1C1F24;
+    --panel-2: #20242A;
+    --line: #2B2F36;
+    --accent: #F5B700;
+    --accent-dim: #8a7106;
+    --text: #F2F3F5;
+    --text-muted: #9AA0A8;
+    --text-faint: #5C6169;
+    --radius: 2px;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    background-attachment: fixed;
+    background-position: -1px -1px;
+  }
+
+  .wrap{ max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+
+  h1,h2,h3{ font-family:'Archivo', sans-serif; letter-spacing: -0.01em; }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color: inherit; text-decoration: none; }
+
+  ::selection{ background: var(--accent); color: #15171B; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(21,23,27,0.88);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 0;
+  }
+  .logo{
+    font-family:'Archivo', sans-serif; font-weight:900; font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+  .logo span{ color: var(--accent); }
+  .nav-links{ display:flex; gap: 36px; align-items:center; }
+  .nav-links a{
+    font-size: 13px; color: var(--text-muted); font-weight:500;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover{ color: var(--text); }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 11px 20px;
+    font-family:'IBM Plex Mono', monospace; font-size: 12.5px; font-weight:500;
+    letter-spacing: 0.03em; text-transform: uppercase;
+    border: 1px solid var(--accent);
+    color: var(--bg); background: var(--accent);
+    border-radius: var(--radius);
+    transition: all .15s ease;
+    cursor:pointer;
+  }
+  .btn:hover{ background: transparent; color: var(--accent); }
+  .btn-ghost{
+    background: transparent; color: var(--text);
+    border: 1px solid var(--line);
+  }
+  .btn-ghost:hover{ border-color: var(--accent); color: var(--accent); background:transparent; }
+
+  @media (max-width: 760px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 120px 0 70px;
+    position: relative;
+  }
+  .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size: 12.5px;
+    color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .eyebrow::before{
+    content:''; width: 8px; height: 8px; background: var(--accent);
+  }
+  .hero h1{
+    font-size: clamp(38px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.04;
+    max-width: 880px;
+    margin-bottom: 26px;
+  }
+  .hero h1 em{
+    font-style: normal; color: var(--accent);
+  }
+  .hero p{
+    font-size: 18px; color: var(--text-muted);
+    max-width: 560px; margin-bottom: 40px;
+  }
+  .hero-actions{ display:flex; gap: 16px; flex-wrap:wrap; }
+
+  /* spec strip */
+  .spec-strip{
+    margin-top: 80px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display:grid; grid-template-columns: repeat(4,1fr);
+  }
+  .spec-item{
+    padding: 22px 28px;
+    border-right: 1px solid var(--line);
+  }
+  .spec-item:last-child{ border-right:none; }
+  .spec-item .k{
+    font-family:'IBM Plex Mono', monospace; font-size: 11px;
+    color: var(--text-faint); text-transform: uppercase; letter-spacing:0.08em;
+    margin-bottom: 8px;
+  }
+  .spec-item .v{ font-size: 15px; font-weight:500; }
+  @media (max-width: 760px){
+    .spec-strip{ grid-template-columns: repeat(2,1fr); }
+    .spec-item:nth-child(2){ border-right:none; }
+  }
+
+  /* ---------- SECTION HEADER ---------- */
+  .section{ padding: 100px 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom: 48px; gap: 24px; flex-wrap:wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .section-tag{
+    font-family:'IBM Plex Mono', monospace; font-size: 12px;
+    color: var(--accent); letter-spacing:0.08em; text-transform:uppercase;
+    margin-bottom: 10px; display:block;
+  }
+  .section-head h2{ font-size: clamp(26px, 4vw, 38px); font-weight: 700; }
+
+  /* ---------- FILTER TABS ---------- */
+  .filters{ display:flex; gap: 10px; flex-wrap:wrap; }
+  .filter-btn{
+    padding: 9px 16px;
+    font-family:'IBM Plex Mono', monospace; font-size: 12px;
+    letter-spacing:0.04em; text-transform:uppercase;
+    border: 1px solid var(--line); border-radius: var(--radius);
+    color: var(--text-muted); background: transparent; cursor:pointer;
+    transition: all .15s ease;
+  }
+  .filter-btn:hover{ color: var(--text); border-color: var(--text-faint); }
+  .filter-btn.active{ background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+  /* ---------- WORK GRID ---------- */
+  .grid{
+    display:grid; grid-template-columns: repeat(3, 1fr);
+    gap: 28px; margin-top: 40px;
+  }
+  @media (max-width: 900px){ .grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 620px){ .grid{ grid-template-columns: 1fr; } }
+
+  .card{
+    position: relative;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .2s ease, border-color .2s ease;
+    opacity: 0; transform: translateY(16px);
+    animation: rise .5s ease forwards;
+  }
+  .card:hover{ transform: translateY(-4px); border-color: var(--accent); }
+  @keyframes rise{ to{ opacity:1; transform: translateY(0); } }
+
+  .thumb{
+    aspect-ratio: 16/10;
+    background:
+      repeating-linear-gradient(135deg, var(--panel-2) 0 2px, var(--panel) 2px 14px);
+    position: relative;
+    display:flex; align-items:center; justify-content:center;
+    border-bottom: 1px solid var(--line);
+  }
+  .thumb .corner{
+    position:absolute; width: 14px; height:14px;
+    border: 1.5px solid var(--text-faint);
+  }
+  .thumb .corner.tl{ top:10px; left:10px; border-right:none; border-bottom:none; }
+  .thumb .corner.tr{ top:10px; right:10px; border-left:none; border-bottom:none; }
+  .thumb .corner.bl{ bottom:10px; left:10px; border-right:none; border-top:none; }
+  .thumb .corner.br{ bottom:10px; right:10px; border-left:none; border-top:none; }
+  .thumb .icon{
+    width: 48px; height:48px; border-radius:50%;
+    border: 1.5px solid var(--text-faint);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-faint);
+  }
+  .thumb .replace-note{
+    position:absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    font-family:'IBM Plex Mono', monospace; font-size: 9.5px;
+    color: var(--text-faint); letter-spacing:0.05em; text-transform:uppercase;
+    white-space:nowrap;
+  }
+
+  .card-body{ padding: 20px 22px 22px; }
+  .card-tag{
+    display:inline-block; font-family:'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color: var(--accent); border: 1px solid var(--accent-dim);
+    padding: 3px 8px; border-radius: var(--radius); margin-bottom: 12px;
+  }
+  .card h3{ font-size: 18px; font-weight:700; margin-bottom: 8px; }
+  .card p{ font-size: 14px; color: var(--text-muted); margin-bottom: 14px; }
+  .card-meta{
+    display:flex; gap: 14px; font-family:'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text-faint); border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+
+  /* ---------- WHY SECTION ---------- */
+  .why-grid{
+    display:grid; grid-template-columns: repeat(3,1fr); gap: 0;
+    border: 1px solid var(--line); border-radius: var(--radius); overflow:hidden;
+  }
+  @media (max-width: 760px){ .why-grid{ grid-template-columns: 1fr; } }
+  .why-item{
+    padding: 36px 30px;
+    border-right: 1px solid var(--line);
+  }
+  .why-item:last-child{ border-right:none; }
+  @media (max-width: 760px){
+    .why-item{ border-right:none; border-bottom: 1px solid var(--line); }
+    .why-item:last-child{ border-bottom:none; }
+  }
+  .why-item .code{
+    font-family:'IBM Plex Mono', monospace; font-size: 12px; color: var(--accent);
+    margin-bottom: 18px; letter-spacing: 0.06em;
+  }
+  .why-item h3{ font-size: 19px; margin-bottom: 10px; }
+  .why-item p{ font-size: 14.5px; color: var(--text-muted); }
+
+  /* ---------- CTA / CONTACT ---------- */
+  .cta-section{
+    background: var(--panel);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 100px 0; text-align:center;
+  }
+  .cta-section .section-tag{ justify-content:center; display:block; text-align:center; }
+  .cta-section h2{ font-size: clamp(28px, 5vw, 46px); margin-bottom: 18px; }
+  .cta-section p{ color: var(--text-muted); max-width: 480px; margin: 0 auto 40px; font-size:16px; }
+  .cta-actions{ display:flex; gap: 16px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding: 40px 0;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap: 16px;
+  }
+  footer .mono{ font-size: 12px; color: var(--text-faint); }
+  footer .socials{ display:flex; gap: 20px; }
+  footer .socials a{ font-size: 12px; color: var(--text-muted); font-family:'IBM Plex Mono', monospace; }
+  footer .socials a:hover{ color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">YOUR<span>STUDIO</span></div>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#why">Why AI</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="btn">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">AI-generated video & visual content</div>
+    <h1>Ad-ready industrial and commercial content, built at <em>production speed.</em></h1>
+    <p>I create product launch films, industrial equipment promos, and commercial ad content using AI-driven production — full quality, a fraction of the timeline and cost.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn">View the work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+
+    <div class="spec-strip">
+      <div class="spec-item">
+        <div class="k">Output</div>
+        <div class="v">4K Video · Print Posters</div>
+      </div>
+      <div class="spec-item">
+        <div class="k">Turnaround</div>
+        <div class="v">3–5 Business Days</div>
+      </div>
+      <div class="spec-item">
+        <div class="k">Industries</div>
+        <div class="v">Industrial · Commercial</div>
+      </div>
+      <div class="spec-item">
+        <div class="k">Format</div>
+        <div class="v">Video · Image · Poster</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">Selected work</span>
+        <h2>A sample of recent projects</h2>
+      </div>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="industrial">Industrial</button>
+        <button class="filter-btn" data-filter="launch">Product Launch</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+      <!-- CARD 1 -->
+      <article class="card" data-cat="industrial" style="animation-delay:.02s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▶</div>
+          <div class="replace-note">Replace with your video/thumbnail</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Industrial</span>
+          <h3>[Equipment Name] — Product Promo</h3>
+          <p>Showcases [machinery/equipment] for [target industry] with a focus on durability and performance.</p>
+          <div class="card-meta">
+            <span>30s · Video</span><span>4K</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="card" data-cat="launch" style="animation-delay:.06s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▶</div>
+          <div class="replace-note">Replace with your video/thumbnail</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Product Launch</span>
+          <h3>[Product Name] — Launch Film</h3>
+          <p>Introduces [product] to market, built to generate awareness ahead of release.</p>
+          <div class="card-meta">
+            <span>45s · Video</span><span>4K</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="card" data-cat="commercial" style="animation-delay:.10s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▶</div>
+          <div class="replace-note">Replace with your video/thumbnail</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Commercial</span>
+          <h3>[Brand Name] — Commercial Spot</h3>
+          <p>Brand-focused ad built for [target audience] to drive [awareness / engagement].</p>
+          <div class="card-meta">
+            <span>60s · Video</span><span>4K</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="card" data-cat="industrial" style="animation-delay:.14s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▤</div>
+          <div class="replace-note">Replace with your poster/image</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Industrial</span>
+          <h3>[Company Name] — Trade Poster</h3>
+          <p>Print-ready poster highlighting [key spec/feature] for trade show or facility display.</p>
+          <div class="card-meta">
+            <span>Poster</span><span>Print-ready</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 5 -->
+      <article class="card" data-cat="launch" style="animation-delay:.18s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▤</div>
+          <div class="replace-note">Replace with your poster/image</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Product Launch</span>
+          <h3>[Product Name] — Launch Poster</h3>
+          <p>Key visual for [product]'s go-to-market campaign, sized for digital and print.</p>
+          <div class="card-meta">
+            <span>Poster</span><span>Digital + Print</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- CARD 6 -->
+      <article class="card" data-cat="commercial" style="animation-delay:.22s">
+        <div class="thumb">
+          <div class="corner tl"></div><div class="corner tr"></div>
+          <div class="corner bl"></div><div class="corner br"></div>
+          <div class="icon">▶</div>
+          <div class="replace-note">Replace with your video/thumbnail</div>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Commercial</span>
+          <h3>[Brand Name] — Social Ad Cut</h3>
+          <p>Shortform commercial edit built for social feeds, driving [goal] within the first 3 seconds.</p>
+          <div class="card-meta">
+            <span>15s · Video</span><span>Vertical</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why" style="padding-top:0;">
+  <div class="wrap">
+    <div class="section-head" style="border-bottom:none; margin-bottom:32px;">
+      <div>
+        <span class="section-tag">Why AI-generated</span>
+        <h2>Same production value, different timeline</h2>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="code mono">01 — SPEED</div>
+        <h3>Days, not weeks</h3>
+        <p>Concept to finished film in days rather than the multi-week cycle of a traditional shoot.</p>
+      </div>
+      <div class="why-item">
+        <div class="code mono">02 — COST</div>
+        <h3>No crew, no set</h3>
+        <p>Skip location, crew, and equipment costs — budget goes toward creative iterations instead.</p>
+      </div>
+      <div class="why-item">
+        <div class="code mono">03 — ITERATION</div>
+        <h3>Revisions without reshoots</h3>
+        <p>Change a product, a setting, or a message without booking a second production day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <div class="wrap">
+    <span class="section-tag">Start a project</span>
+    <h2>Have a product or brand to bring to life?</h2>
+    <p>Send a brief or just say hello — I'll follow up with next steps and a rough timeline.</p>
+    <div class="cta-actions">
+      <a href="mailto:you@example.com" class="btn">Email me</a>
+      <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-ghost">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+    <span class="mono">© 2026 YOUR STUDIO — AI-Generated Commercial Content</span>
+    <div class="socials">
+      <a href="#">Behance</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.card');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
